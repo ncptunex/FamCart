@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* FamCart theme colors, usable as Tailwind classes like bg-sage or text-cream */
+@theme {
+  --color-sage: #9CAF88;
+  --color-sage-light: #C8D5BC;
+  --color-sage-dark: #6B8259;
+  --color-cream: #FAF6EC;
+  --color-charcoal: #2E2E2A;
+}
+
+body {
+  margin: 0;
+}
