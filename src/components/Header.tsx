@@ -10,7 +10,6 @@ export default function Header() {
         </div>
         <nav className="flex items-center gap-4 text-sm text-charcoal/70">
           <span className="hidden sm:inline">Shared family grocery list</span>
-          <span className="rounded-full bg-cream px-3 py-1 text-sage-dark">M1 Setup</span>
         </nav>
       </div>
     </header>
