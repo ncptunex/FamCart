@@ -57,7 +57,7 @@ export default function LoginPage({ onSwitchToRegister }: { onSwitchToRegister: 
           onChange={(e) => setEmail(e.target.value)}
           required
           autoComplete="email"
-          className="w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-charcoal outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+          className="input"
           placeholder="you@example.com"
         />
       </label>
@@ -70,7 +70,7 @@ export default function LoginPage({ onSwitchToRegister }: { onSwitchToRegister: 
           onChange={(e) => setPassword(e.target.value)}
           required
           autoComplete="current-password"
-          className="w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-charcoal outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+          className="input"
           placeholder="Your password"
         />
       </label>

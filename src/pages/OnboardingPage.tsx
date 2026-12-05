@@ -58,7 +58,7 @@ export default function OnboardingPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <div className="rounded-3xl bg-white p-8 shadow-sm">
+      <div className="card">
         <h1 className="text-2xl font-bold text-charcoal">
           {mode === 'choose' ? 'Set up your family' : mode === 'create' ? 'Create a family' : 'Join a family'}
         </h1>
@@ -75,7 +75,7 @@ export default function OnboardingPage() {
             <button
               type="button"
               onClick={() => setMode('create')}
-              className="w-full rounded-2xl border border-sage-light bg-cream/60 px-6 py-4 text-left transition hover:border-sage hover:bg-sage-light/30"
+              className="w-full rounded-2xl border border-sage-light bg-cream/60 px-6 py-4 text-left transition hover:border-sage hover:bg-sage-light/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark focus-visible:ring-offset-2"
             >
               <span className="block font-semibold text-charcoal">👨‍👩‍👧‍👦 Create a new family</span>
               <span className="mt-1 block text-sm text-charcoal/70">
@@ -85,7 +85,7 @@ export default function OnboardingPage() {
             <button
               type="button"
               onClick={() => setMode('join')}
-              className="w-full rounded-2xl border border-sage-light bg-cream/60 px-6 py-4 text-left transition hover:border-sage hover:bg-sage-light/30"
+              className="w-full rounded-2xl border border-sage-light bg-cream/60 px-6 py-4 text-left transition hover:border-sage hover:bg-sage-light/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark focus-visible:ring-offset-2"
             >
               <span className="block font-semibold text-charcoal">✉️ Join with an invite code</span>
               <span className="mt-1 block text-sm text-charcoal/70">
@@ -105,13 +105,13 @@ export default function OnboardingPage() {
                 onChange={(e) => setFamilyName(e.target.value)}
                 required
                 maxLength={100}
-                className="w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-charcoal outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+                className="input"
                 placeholder="e.g. The Chan Family"
               />
             </label>
 
             {error && (
-              <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div role="alert" className="alert">
                 {error}
               </div>
             )}
@@ -119,7 +119,7 @@ export default function OnboardingPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-sage px-6 py-2.5 font-medium text-white transition hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary w-full"
             >
               {submitting ? 'Creating…' : 'Create family'}
             </button>
@@ -143,13 +143,13 @@ export default function OnboardingPage() {
                 onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                 required
                 maxLength={8}
-                className="w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-center font-mono text-lg tracking-widest text-charcoal uppercase outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+                className="input text-center font-mono text-lg tracking-widest uppercase"
                 placeholder="AB23CD45"
               />
             </label>
 
             {error && (
-              <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div role="alert" className="alert">
                 {error}
               </div>
             )}
@@ -157,7 +157,7 @@ export default function OnboardingPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-sage px-6 py-2.5 font-medium text-white transition hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary w-full"
             >
               {submitting ? 'Joining…' : 'Join family'}
             </button>

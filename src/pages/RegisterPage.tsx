@@ -71,7 +71,7 @@ export default function RegisterPage({ onSwitchToLogin }: { onSwitchToLogin: () 
           onChange={(e) => setEmail(e.target.value)}
           required
           autoComplete="email"
-          className="w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-charcoal outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+          className="input"
           placeholder="you@example.com"
         />
       </label>
@@ -85,7 +85,7 @@ export default function RegisterPage({ onSwitchToLogin }: { onSwitchToLogin: () 
           required
           autoComplete="new-password"
           minLength={8}
-          className="w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-charcoal outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+          className="input"
           placeholder="At least 8 characters"
         />
       </label>
@@ -98,7 +98,7 @@ export default function RegisterPage({ onSwitchToLogin }: { onSwitchToLogin: () 
           onChange={(e) => setConfirmPassword(e.target.value)}
           required
           autoComplete="new-password"
-          className="w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-charcoal outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+          className="input"
           placeholder="Re-enter your password"
         />
       </label>

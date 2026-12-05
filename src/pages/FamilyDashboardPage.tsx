@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import GroceryList from '../components/GroceryList';
+import PriceComparison from '../components/PriceComparison';
 
 export default function FamilyDashboardPage() {
   const { family, members, session, signOut } = useApp();
@@ -24,15 +26,10 @@ export default function FamilyDashboardPage() {
     }
   }
 
-  const memberLabel = (userId: string) => {
-    const m = members.find((member) => member.user_id === userId);
-    return m?.email ?? 'Family member';
-  };
-
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Family header card */}
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-sm text-charcoal/60">Your family</p>
@@ -45,7 +42,7 @@ export default function FamilyDashboardPage() {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="rounded-full border border-sage-light px-4 py-2 text-sm text-charcoal/80 transition hover:border-sage hover:text-charcoal"
+            className="btn-outline"
           >
             Log out
           </button>
@@ -55,13 +52,14 @@ export default function FamilyDashboardPage() {
         <div className="mt-6 rounded-2xl bg-cream p-5">
           <p className="text-sm font-medium text-charcoal">Invite code — share with family members</p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <span className="rounded-xl bg-white px-5 py-2 font-mono text-2xl tracking-widest text-sage-dark">
+            <span className="select-all rounded-xl border-2 border-sage-dark bg-white px-5 py-2 font-mono text-2xl tracking-widest text-charcoal">
               {family.invite_code}
             </span>
             <button
               type="button"
               onClick={() => void copyInviteCode()}
-              className="rounded-full bg-sage px-4 py-2 text-sm font-medium text-white transition hover:bg-sage-dark"
+              aria-live="polite"
+              className="btn-primary px-4 py-2 text-sm"
             >
               {copied ? '✓ Copied!' : 'Copy code'}
             </button>
@@ -70,7 +68,7 @@ export default function FamilyDashboardPage() {
       </section>
 
       {/* Member list */}
-      <section className="rounded-3xl bg-white p-8 shadow-sm">
+      <section className="card">
         <h2 className="text-lg font-semibold text-charcoal">Members</h2>
         {members.length === 0 ? (
           <p className="mt-3 text-sm text-charcoal/60">No members found. This shouldn&apos;t happen — try refreshing.</p>
@@ -102,10 +100,13 @@ export default function FamilyDashboardPage() {
             ))}
           </ul>
         )}
-        <p className="mt-4 text-xs text-charcoal/50">
-          {memberLabel(session?.user.id ?? '')} — the shared grocery list arrives in the next milestone.
-        </p>
       </section>
+
+      {/* Shared grocery list */}
+      <GroceryList />
+
+      {/* Price comparison */}
+      <PriceComparison />
     </div>
   );
 }
